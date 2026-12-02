@@ -1040,3 +1040,742 @@ p {
     }
 }
 
+
+/* =========================================
+   PÁGINA QUEM SOMOS
+   ========================================= */
+
+.about-page {
+    overflow: hidden;
+}
+
+/* Apresentação */
+
+.about-hero {
+    position: relative;
+    isolation: isolate;
+    background:
+        radial-gradient(
+            circle at 5% 15%,
+            rgba(31, 111, 139, 0.09),
+            transparent 30%
+        ),
+        linear-gradient(110deg, #F8FAFB, #EDF5F3);
+}
+
+.about-hero-content {
+    min-height: 570px;
+    display: grid;
+    grid-template-columns: 1fr 0.95fr;
+    align-items: center;
+    gap: 64px;
+    padding-block: 65px;
+}
+
+.about-intro {
+    max-width: 570px;
+}
+
+.about-eyebrow {
+    display: inline-block;
+    margin-bottom: 14px;
+    color: var(--color-accent);
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+}
+
+.about-intro h1 {
+    margin-bottom: 22px;
+    font-size: clamp(2.4rem, 4.2vw, 3.6rem);
+    letter-spacing: -1.5px;
+}
+
+.about-intro h1 span {
+    display: block;
+    color: var(--color-accent);
+}
+
+.about-intro p {
+    margin-bottom: 15px;
+    color: var(--color-text-secondary);
+    font-size: 1.05rem;
+    line-height: 1.8;
+}
+
+.about-intro .btn {
+    margin-top: 12px;
+}
+
+/* Fotografia */
+
+.about-hero-image {
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 420px;
+}
+
+.about-hero-image img {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    height: 420px;
+    object-fit: cover;
+    object-position: center;
+    border-radius: 18px 110px 18px 18px;
+    box-shadow: 0 16px 40px rgba(22, 58, 74, 0.12);
+}
+
+.about-image-decoration {
+    position: absolute;
+    z-index: 1;
+    top: -25px;
+    right: -25px;
+    width: 75%;
+    height: 85%;
+    border-radius: 50%;
+    background: rgba(33, 140, 104, 0.18);
+}
+
+/* Missão e propósito */
+
+.about-values {
+    background:
+        radial-gradient(
+            circle at 95% 90%,
+            rgba(31, 111, 139, 0.06),
+            transparent 28%
+        ),
+        #F8FAFB;
+}
+
+.about-section-heading {
+    max-width: 680px;
+    margin: 0 auto 38px;
+    text-align: center;
+}
+
+.about-section-heading h2 {
+    margin-bottom: 12px;
+}
+
+.about-section-heading > p {
+    color: var(--color-text-secondary);
+}
+
+.about-values-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+}
+
+.about-value-card {
+    display: flex;
+    align-items: flex-start;
+    gap: 20px;
+    min-height: 205px;
+    padding: 30px;
+    background: var(--color-white);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-card);
+    transition:
+        transform 0.22s ease,
+        border-color 0.22s ease,
+        box-shadow 0.22s ease;
+}
+
+.about-value-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--color-secondary);
+    box-shadow: 0 8px 20px rgba(22, 58, 74, 0.11);
+}
+
+.about-value-icon {
+    flex-shrink: 0;
+    width: 58px;
+    height: 58px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: var(--radius-md);
+    background: #E4F2EC;
+    color: var(--color-accent);
+    font-size: 1.8rem;
+}
+
+.about-value-card h3 {
+    margin-bottom: 12px;
+}
+
+.about-value-card p {
+    color: var(--color-text-secondary);
+    line-height: 1.7;
+}
+
+/* Identificação acadêmica */
+
+.about-academic {
+    padding-block: 38px;
+    background: #EAF2F4;
+}
+
+.about-academic-content {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+    max-width: 950px;
+}
+
+.about-academic-icon {
+    flex-shrink: 0;
+    width: 54px;
+    height: 54px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: var(--color-primary);
+    color: var(--color-white);
+    font-size: 1.6rem;
+}
+
+.about-academic h2 {
+    margin-bottom: 8px;
+    font-size: 1.2rem;
+}
+
+.about-academic p {
+    color: var(--color-text-secondary);
+    font-size: 0.92rem;
+    line-height: 1.7;
+}
+
+/* Responsividade da página Quem somos */
+
+@media (max-width: 900px) {
+
+    .about-hero-content {
+        grid-template-columns: 1fr 0.9fr;
+        gap: 30px;
+        min-height: 500px;
+    }
+
+    .about-hero-image {
+        min-height: 350px;
+    }
+
+    .about-hero-image img {
+        height: 350px;
+    }
+
+    .about-intro h1 {
+        font-size: clamp(2.2rem, 4vw, 3rem);
+    }
+
+    .about-values-grid {
+        gap: 16px;
+    }
+
+    .about-value-card {
+        padding: 22px;
+    }
+}
+
+@media (max-width: 650px) {
+
+    .about-hero-content {
+        grid-template-columns: 1fr;
+        gap: 28px;
+        padding-block: 42px;
+    }
+
+    .about-intro h1 {
+        font-size: 2.5rem;
+    }
+
+    .about-intro p {
+        font-size: 1rem;
+    }
+
+    .about-hero-image {
+        min-height: 290px;
+        padding: 10px 8px 20px;
+    }
+
+    .about-hero-image img {
+        height: 290px;
+        border-radius: 75px 16px 16px 16px;
+    }
+
+    .about-image-decoration {
+        top: 0;
+        right: 0;
+    }
+
+    .about-section-heading {
+        margin-bottom: 26px;
+    }
+
+    .about-values-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .about-value-card {
+        min-height: auto;
+        padding: 22px;
+        gap: 15px;
+    }
+
+    .about-academic {
+        padding-block: 28px;
+    }
+
+    .about-academic-content {
+        align-items: flex-start;
+        gap: 15px;
+    }
+
+    .about-academic-icon {
+        width: 44px;
+        height: 44px;
+        font-size: 1.3rem;
+    }
+}
+
+@media (max-width: 370px) {
+
+    .about-intro h1 {
+        font-size: 2.15rem;
+    }
+
+    .about-value-card {
+        padding: 18px;
+        gap: 12px;
+    }
+
+    .about-value-icon {
+        width: 46px;
+        height: 46px;
+        font-size: 1.5rem;
+    }
+}
+
+
+/* =========================================
+   INCLUI+ | PÁGINA QUEM SOMOS
+   ========================================= */
+
+/* 1. APRESENTAÇÃO INSTITUCIONAL */
+
+.about-hero {
+    background-color: #163A4A;
+    color: #FFFFFF;
+    overflow: hidden;
+}
+
+.about-hero-content {
+    min-height: 510px;
+    display: grid;
+    grid-template-columns: 0.85fr 1.15fr;
+    align-items: center;
+    gap: 55px;
+    padding-block: 65px;
+}
+
+.about-intro {
+    max-width: 510px;
+}
+
+.about-eyebrow {
+    display: inline-block;
+    margin-bottom: 20px;
+    color: #8CC9B5;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 1.8px;
+}
+
+.about-intro h1 {
+    margin-bottom: 16px;
+    color: #FFFFFF;
+    font-size: clamp(2.8rem, 5vw, 4.2rem);
+    line-height: 1.1;
+    letter-spacing: -1.5px;
+}
+
+.about-intro h1 span {
+    color: #218C68;
+}
+
+.about-intro h2 {
+    margin-bottom: 22px;
+    color: #FFFFFF;
+    font-size: 1.35rem;
+}
+
+.about-intro p {
+    color: #F2F6F5;
+    font-size: 1rem;
+    line-height: 1.8;
+}
+
+/* Fotografia principal */
+
+.about-hero-image {
+    position: relative;
+    isolation: isolate;
+}
+
+.about-hero-image::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    top: -28px;
+    right: -25px;
+    width: 38%;
+    height: 48%;
+    border: 2px solid #218C68;
+    border-radius: 35px;
+}
+
+.about-hero-image::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    bottom: -20px;
+    left: -18px;
+    width: 85px;
+    height: 65px;
+    border-left: 3px solid #8CC9B5;
+    border-bottom: 3px solid #8CC9B5;
+    border-radius: 0 0 0 28px;
+}
+
+.about-hero-image img {
+    width: 100%;
+    height: 390px;
+    object-fit: cover;
+    object-position: center;
+    border-radius: 18px 70px 18px 18px;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.18);
+}
+
+
+/* 2. MISSÃO E PROPÓSITO */
+
+.about-mission {
+    background-color: #F2F6F5;
+    padding-block: 75px;
+}
+
+.about-mission-content {
+    display: grid;
+    grid-template-columns: 1.05fr 0.95fr;
+    align-items: center;
+    gap: 65px;
+}
+
+/* Colagem de profissionais */
+
+.about-collage {
+    overflow: hidden;
+    border-radius: 18px;
+    box-shadow: 0 12px 30px rgba(22, 58, 74, 0.10);
+}
+
+.about-collage img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: auto;
+    object-fit: contain;
+    object-position: center;
+}
+
+/* Textos */
+
+.about-texts {
+    display: flex;
+    flex-direction: column;
+    gap: 48px;
+}
+
+.about-text-item {
+    display: grid;
+    grid-template-columns: 65px 1fr;
+    align-items: start;
+    gap: 22px;
+}
+
+.about-text-icon {
+    width: 65px;
+    height: 65px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 12px;
+    background-color: #8CC9B5;
+    color: #163A4A;
+    font-size: 2rem;
+    font-weight: 600;
+}
+
+.about-text-item h2 {
+    margin-bottom: 10px;
+    padding-left: 18px;
+    border-left: 3px solid #218C68;
+    color: #163A4A;
+    font-size: 1.65rem;
+}
+
+.about-text-item p {
+    padding-left: 21px;
+    color: #263A42;
+    font-size: 1rem;
+    line-height: 1.8;
+}
+
+
+/* 3. IDENTIDADE DO PROJETO */
+
+.about-project {
+    background:
+        linear-gradient(
+            110deg,
+            #F2F6F5,
+            #E6F1EE
+        );
+    padding-block: 55px;
+}
+
+.about-project-content {
+    display: grid;
+    grid-template-columns: 0.38fr 1fr;
+    align-items: center;
+    gap: 65px;
+    max-width: 1050px;
+}
+
+.about-project-logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.about-project-logo img {
+    width: 100%;
+    max-width: 210px;
+    height: 210px;
+    object-fit: contain;
+}
+
+.about-project-description {
+    padding-left: 35px;
+    border-left: 3px solid #218C68;
+}
+
+.about-project-description .about-eyebrow {
+    margin-bottom: 8px;
+    color: #218C68;
+}
+
+.about-project-description h2 {
+    margin-bottom: 12px;
+    color: #163A4A;
+    font-size: 2rem;
+}
+
+.about-project-description p {
+    color: #263A42;
+    font-size: 1rem;
+    line-height: 1.8;
+}
+
+
+/* 4. RESPONSIVIDADE */
+
+@media (max-width: 900px) {
+
+    .about-hero-content {
+        grid-template-columns: 1fr 1fr;
+        gap: 30px;
+        min-height: 450px;
+    }
+
+    .about-hero-image img {
+        height: 330px;
+    }
+
+    .about-intro h1 {
+        font-size: 2.8rem;
+    }
+
+    .about-mission-content {
+        gap: 35px;
+    }
+
+    .about-texts {
+        gap: 32px;
+    }
+
+    .about-text-item {
+        grid-template-columns: 52px 1fr;
+        gap: 15px;
+    }
+
+    .about-text-icon {
+        width: 52px;
+        height: 52px;
+        font-size: 1.6rem;
+    }
+
+    .about-text-item h2 {
+        font-size: 1.4rem;
+    }
+
+    .about-project-content {
+        gap: 35px;
+    }
+}
+
+
+@media (max-width: 650px) {
+
+    /* Apresentação */
+
+    .about-hero-content {
+        grid-template-columns: 1fr;
+        gap: 35px;
+        padding-block: 45px 55px;
+    }
+
+    .about-intro h1 {
+        font-size: 2.8rem;
+    }
+
+    .about-intro h2 {
+        font-size: 1.2rem;
+    }
+
+    .about-hero-image img {
+        height: 280px;
+        border-radius: 15px 55px 15px 15px;
+    }
+
+    .about-hero-image::before {
+        top: -15px;
+        right: -10px;
+    }
+
+    /* Missão e propósito */
+
+    .about-mission {
+        padding-block: 45px;
+    }
+
+    .about-mission-content {
+        grid-template-columns: 1fr;
+        gap: 35px;
+    }
+
+    .about-texts {
+        gap: 30px;
+    }
+
+    .about-text-item {
+        grid-template-columns: 52px 1fr;
+        gap: 13px;
+    }
+
+    .about-text-item h2 {
+        font-size: 1.35rem;
+    }
+
+    .about-text-item p {
+        font-size: 0.95rem;
+    }
+
+    /* Identidade do projeto */
+
+    .about-project {
+        padding-block: 40px;
+    }
+
+    .about-project-content {
+        grid-template-columns: 1fr;
+        gap: 25px;
+        text-align: center;
+    }
+
+    .about-project-logo img {
+        max-width: 150px;
+        height: 150px;
+    }
+
+    .about-project-description {
+        padding-left: 0;
+        padding-top: 22px;
+        border-left: none;
+        border-top: 3px solid #218C68;
+    }
+
+    .about-project-description h2 {
+        font-size: 1.65rem;
+    }
+}
+
+
+@media (max-width: 370px) {
+
+    .about-intro h1 {
+        font-size: 2.35rem;
+    }
+
+    .about-text-item {
+        grid-template-columns: 44px 1fr;
+        gap: 10px;
+    }
+
+    .about-text-icon {
+        width: 44px;
+        height: 44px;
+        font-size: 1.4rem;
+    }
+
+    .about-text-item h2 {
+        font-size: 1.2rem;
+    }
+
+}
+
+
+/* =========================================
+   AJUSTE FINAL — FUNDO DA APRESENTAÇÃO
+   ========================================= */
+
+.about-hero {
+    background: #163A4A !important;
+    color: #FFFFFF;
+}
+
+.about-hero .about-intro h1,
+.about-hero .about-intro h2 {
+    color: #FFFFFF;
+}
+
+.about-hero .about-intro h1 span {
+    color: #218C68;
+}
+
+.about-hero .about-intro p {
+    color: #F2F6F5;
+}
+
+.about-hero .about-eyebrow {
+    color: #8CC9B5;
+}
+
+
