@@ -1,18 +1,373 @@
-<!doctype html>
+
+<!DOCTYPE html>
 <html lang="pt-BR">
+
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Vagas | Inclui+</title>
-  <link rel="stylesheet" href="css/style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Vagas | Inclui+</title>
+
+    <link rel="stylesheet" href="css/style.css">
 </head>
+
 <body data-page="vagas">
-  <!-- Estrutura da página será implementada na etapa correspondente. -->
-  <main>
-    <h1>Vagas</h1>
-  </main>
-  <script src="js/main.js"></script>
-  <script src="js/componentes.js"></script>
-  <script src="js/acessibilidade.js"></script>
+
+    <main id="conteudo-principal">
+
+        <!-- APRESENTAÇÃO E BUSCA -->
+        <section class="jobs-hero">
+
+            <div class="container">
+
+                <div class="jobs-intro">
+                    <span class="jobs-eyebrow">
+                        OPORTUNIDADES INCLUSIVAS
+                    </span>
+
+                    <h1>Encontre sua próxima oportunidade</h1>
+
+                    <p>
+                        Explore vagas que valorizam seus talentos
+                        e consideram diferentes necessidades de acessibilidade.
+                    </p>
+                </div>
+
+                <div class="jobs-search">
+
+                    <div class="form-group">
+                        <label for="busca-vagas">
+                            Buscar oportunidades
+                        </label>
+
+                        <input
+                            type="search"
+                            id="busca-vagas"
+                            class="form-control"
+                            placeholder="Cargo, empresa ou palavra-chave..."
+                        >
+                    </div>
+
+                    <button
+                        type="button"
+                        id="btn-buscar"
+                        class="btn btn-primary"
+                    >
+                        Buscar vagas
+                    </button>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ÁREA DE FILTROS E RESULTADOS -->
+        <section class="jobs-section">
+
+            <div class="container">
+
+                <div class="jobs-layout">
+
+                    <!-- PAINEL DE FILTROS -->
+                    <aside class="jobs-filters" aria-label="Filtros de vagas">
+
+                        <button
+                            type="button"
+                            class="mobile-filters-toggle"
+                            id="btn-toggle-filtros"
+                            aria-expanded="false"
+                            aria-controls="conteudo-filtros"
+                        >
+                            <span>Mostrar filtros</span>
+                            <span class="toggle-icon">+</span>
+                        </button>
+
+                        <div class="filters-content" id="conteudo-filtros">
+
+                            <div class="filters-header">
+                                <h2>Filtros</h2>
+
+                                <button
+                                    type="button"
+                                    id="btn-limpar-filtros"
+                                    class="btn-clear-filters"
+                                >
+                                    Limpar filtros
+                                </button>
+                            </div>
+
+
+                        <!-- ÁREA PROFISSIONAL -->
+                        <details class="filter-group" open>
+
+                            <summary>Área profissional</summary>
+
+                            <div class="filter-options">
+
+                                <label>
+                                    <input type="checkbox" name="area" value="Administrativo">
+                                    Administrativo
+                                </label>
+
+                                <label>
+                                    <input type="checkbox" name="area" value="Tecnologia">
+                                    Tecnologia
+                                </label>
+
+                                <label>
+                                    <input type="checkbox" name="area" value="Atendimento">
+                                    Atendimento
+                                </label>
+
+                                <label>
+                                    <input type="checkbox" name="area" value="Logística">
+                                    Logística
+                                </label>
+
+                                <label>
+                                    <input type="checkbox" name="area" value="Recursos Humanos">
+                                    Recursos Humanos
+                                </label>
+
+                                <label>
+                                    <input type="checkbox" name="area" value="Design">
+                                    Design
+                                </label>
+
+                                <label>
+                                    <input type="checkbox" name="area" value="Marketing">
+                                    Marketing
+                                </label>
+
+                                <label>
+                                    <input type="checkbox" name="area" value="Financeiro">
+                                    Financeiro
+                                </label>
+
+                                <label>
+                                    <input type="checkbox" name="area" value="Produção">
+                                    Produção
+                                </label>
+
+                                <label>
+                                    <input type="checkbox" name="area" value="Comunicação">
+                                    Comunicação
+                                </label>
+                            </div>
+
+                        </details>
+
+
+                        <!-- MODALIDADE -->
+                        <details class="filter-group" open>
+
+                            <summary>Modalidade de trabalho</summary>
+
+                            <div class="filter-options">
+
+                                <label>
+                                    <input type="checkbox" name="modalidade" value="Presencial">
+                                    Presencial
+                                </label>
+
+                                <label>
+                                    <input type="checkbox" name="modalidade" value="Híbrida">
+                                    Híbrida
+                                </label>
+
+                                <label>
+                                    <input type="checkbox" name="modalidade" value="Remota">
+                                    Remota
+                                </label>
+
+                            </div>
+
+                        </details>
+
+
+                        <!-- TIPO DE CONTRATO -->
+                        <details class="filter-group" open>
+
+                            <summary>Tipo de contrato</summary>
+
+                            <div class="filter-options">
+
+                                <label>
+                                    <input type="checkbox" name="contrato" value="CLT">
+                                    CLT
+                                </label>
+
+                                <label>
+                                    <input type="checkbox" name="contrato" value="Estágio">
+                                    Estágio
+                                </label>
+
+                                <label>
+                                    <input type="checkbox" name="contrato" value="Jovem Aprendiz">
+                                    Jovem Aprendiz
+                                </label>
+
+                                <label>
+                                    <input type="checkbox" name="contrato" value="Temporário">
+                                    Temporário
+                                </label>
+
+                            </div>
+
+                        </details>
+
+
+                        <!-- ACESSIBILIDADE -->
+                        <details class="filter-group" open>
+
+                            <summary>Recursos de acessibilidade</summary>
+
+                            <div class="filter-options">
+
+                                <label>
+                                    <input type="checkbox" name="acessibilidade" value="Acesso físico">
+                                    Acesso físico
+                                </label>
+
+                                <label>
+                                    <input type="checkbox" name="acessibilidade" value="Banheiro adaptado">
+                                    Banheiro adaptado
+                                </label>
+
+                                <label>
+                                    <input type="checkbox" name="acessibilidade" value="Mobiliário acessível">
+                                    Mobiliário acessível
+                                </label>
+
+                                <label>
+                                    <input type="checkbox" name="acessibilidade" value="Leitor de tela">
+                                    Leitor de tela
+                                </label>
+
+                                <label>
+                                    <input type="checkbox" name="acessibilidade" value="Materiais acessíveis">
+                                    Materiais acessíveis
+                                </label>
+
+                                <label>
+                                    <input type="checkbox" name="acessibilidade" value="Comunicação por texto">
+                                    Comunicação por texto
+                                </label>
+
+                                <label>
+                                    <input type="checkbox" name="acessibilidade" value="Intérprete de Libras sob agendamento">
+                                    Intérprete de Libras
+                                </label>
+
+                                <label>
+                                    <input type="checkbox" name="acessibilidade" value="Legendas em conteúdos audiovisuais">
+                                    Legendas
+                                </label>
+
+                                <label>
+                                    <input type="checkbox" name="acessibilidade" value="Horário flexível">
+                                    Horário flexível
+                                </label>
+
+                                <label>
+                                    <input type="checkbox" name="acessibilidade" value="Adaptações individualizadas">
+                                    Adaptações individualizadas
+                                </label>
+
+                            </div>
+
+                        </details>
+
+                      </div>
+                    </aside>
+
+
+                    <!-- RESULTADOS -->
+                    <div class="jobs-results">
+
+                        <div class="results-header">
+
+                            <div>
+                                <h2>Oportunidades disponíveis</h2>
+
+                                <p id="contador-vagas" aria-live="polite">
+                                    Carregando oportunidades...
+                                </p>
+                            </div>
+
+                            <div class="form-group results-sort">
+
+                                <label for="ordenacao-vagas">
+                                    Ordenar por
+                                </label>
+
+                                <select
+                                    id="ordenacao-vagas"
+                                    class="form-control"
+                                >
+                                    <option value="recentes">
+                                        Mais recentes
+                                    </option>
+
+                                    <option value="antigas">
+                                        Mais antigas
+                                    </option>
+
+                                    <option value="az">
+                                        Nome da vaga (A-Z)
+                                    </option>
+
+                                </select>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- CARDS DAS VAGAS -->
+                        <div
+                            id="lista-vagas"
+                            class="jobs-grid"
+                            aria-live="polite"
+                        >
+
+                            <!-- Os cards serão inseridos pelo JavaScript. -->
+
+                        </div>
+
+                        <!-- MENSAGEM PARA RESULTADOS VAZIOS -->
+                        <div
+                            id="sem-vagas"
+                            class="no-jobs"
+                            hidden
+                        >
+                            <h3>Nenhuma oportunidade encontrada</h3>
+
+                            <p>
+                                Tente modificar sua busca ou remover alguns filtros.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- SCRIPTS -->
+    <script src="js/componentes.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/acessibilidade.js"></script>
+    <script src="js/dados-vagas.js"></script>
+    <script src="js/vagas.js"></script>
+
 </body>
 </html>
