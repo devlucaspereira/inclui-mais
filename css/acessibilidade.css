@@ -1,1 +1,641 @@
-/* Ajustes de acessibilidade visual serão definidos na etapa correspondente. */
+
+/* =========================================
+   INCLUI+ | PÁGINA ACESSIBILIDADE
+   ========================================= */
+
+/* 1. ABERTURA INSTITUCIONAL */
+
+.accessibility-hero {
+    background-color: #F2F6F5;
+    padding-block: 90px;
+}
+
+.accessibility-hero-content {
+    display: flex;
+    align-items: center;
+    min-height: 280px;
+}
+
+.accessibility-intro {
+    max-width: 780px;
+}
+
+.accessibility-eyebrow {
+    display: inline-block;
+    margin-bottom: 18px;
+    color: #218C68;
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+}
+
+.accessibility-intro h1 {
+    margin-bottom: 22px;
+    color: #163A4A;
+}
+
+.accessibility-intro p {
+    max-width: 760px;
+    color: #64748B;
+    font-size: 1.08rem;
+    line-height: 1.8;
+}
+
+/* RESPONSIVIDADE */
+
+@media (max-width: 650px) {
+
+    .accessibility-hero {
+        padding-block: 65px;
+    }
+
+    .accessibility-hero-content {
+        min-height: auto;
+    }
+
+    .accessibility-intro h1 {
+        font-size: 2.3rem;
+    }
+
+    .accessibility-intro p {
+        font-size: 1rem;
+    }
+
+}
+
+
+/* =========================================
+   2. RECURSOS DE ACESSIBILIDADE
+   ========================================= */
+
+.accessibility-resources {
+    padding-block: 85px;
+    background-color: #F8FAFB;
+}
+
+.accessibility-section-heading {
+    max-width: 720px;
+    margin-bottom: 42px;
+}
+
+.accessibility-section-heading h2 {
+    color: #163A4A;
+    margin-bottom: 14px;
+}
+
+.accessibility-section-heading p {
+    color: #64748B;
+    line-height: 1.7;
+}
+
+.accessibility-cards {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+}
+
+.accessibility-card {
+    display: flex;
+    align-items: center;
+    gap: 35px;
+    padding: 32px 38px;
+    background-color: #FFFFFF;
+    border: 1px solid #E4ECE9;
+    border-left: 5px solid #218C68;
+    border-radius: 12px;
+    box-shadow: 0 4px 16px rgba(22, 58, 74, 0.05);
+}
+
+.accessibility-card-icon {
+    flex-shrink: 0;
+    width: 125px;
+    height: 125px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.accessibility-card-icon img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.accessibility-card-content h3 {
+    color: #163A4A;
+    font-size: 1.3rem;
+    margin-bottom: 10px;
+}
+
+.accessibility-card-content p {
+    color: #64748B;
+    line-height: 1.65;
+    margin-bottom: 15px;
+}
+
+.accessibility-card-content span {
+    display: block;
+    color: #218C68;
+    font-weight: 700;
+    font-size: 0.92rem;
+    margin-bottom: 8px;
+}
+
+.accessibility-card-content ul {
+    padding-left: 20px;
+    color: #475569;
+    line-height: 1.8;
+}
+
+/* RESPONSIVIDADE DOS CARTÕES */
+
+@media (max-width: 650px) {
+
+    .accessibility-resources {
+        padding-block: 60px;
+    }
+
+    .accessibility-card {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 18px;
+        padding: 25px;
+    }
+
+    .accessibility-card-icon {
+        width: 95px;
+        height: 95px;
+    }
+
+}
+
+
+/* =========================================
+   ANIMAÇÃO DOS CARTÕES DE ACESSIBILIDADE
+   ========================================= */
+
+.accessibility-card {
+    transition:
+        transform 0.3s ease,
+        box-shadow 0.3s ease,
+        border-color 0.3s ease;
+}
+
+.accessibility-card-icon img {
+    transition: transform 0.3s ease;
+}
+
+/* Efeito ao passar o mouse */
+.accessibility-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 28px rgba(22, 58, 74, 0.12);
+    border-left-color: #218C68;
+}
+
+.accessibility-card:hover .accessibility-card-icon img {
+    transform: scale(1.08);
+}
+
+/* Acessibilidade: respeita preferência por menos animações */
+@media (prefers-reduced-motion: reduce) {
+    .accessibility-card,
+    .accessibility-card-icon img {
+        transition: none;
+    }
+
+    .accessibility-card:hover {
+        transform: none;
+    }
+
+    .accessibility-card:hover .accessibility-card-icon img {
+        transform: none;
+    }
+}
+
+
+/* =========================================
+   3. NECESSIDADES INDIVIDUAIS
+   ========================================= */
+
+.accessibility-individual {
+    padding-block: 85px;
+    background-color: #FFFFFF;
+}
+
+.accessibility-individual-content {
+    max-width: 850px;
+    margin: 0 auto;
+    padding-left: 28px;
+    border-left: 4px solid #218C68;
+}
+
+.accessibility-individual-content h2 {
+    color: #163A4A;
+    margin-bottom: 22px;
+}
+
+.accessibility-individual-content p {
+    color: #64748B;
+    font-size: 1.05rem;
+    line-height: 1.8;
+    margin-bottom: 16px;
+}
+
+.accessibility-individual-content p:last-child {
+    margin-bottom: 0;
+}
+
+/* RESPONSIVIDADE */
+
+@media (max-width: 650px) {
+
+    .accessibility-individual {
+        padding-block: 60px;
+    }
+
+    .accessibility-individual-content {
+        padding-left: 18px;
+    }
+
+    .accessibility-individual-content p {
+        font-size: 1rem;
+    }
+
+}
+
+
+/* =========================================
+   4. COMO UTILIZAR A INCLUI+
+   ========================================= */
+
+.accessibility-how {
+    padding-block: 85px;
+    background-color: #F2F6F5;
+}
+
+.accessibility-steps {
+    max-width: 850px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+}
+
+.accessibility-step {
+    display: flex;
+    align-items: flex-start;
+    gap: 25px;
+    padding: 22px 25px;
+    background-color: #FFFFFF;
+    border-radius: 12px;
+    border: 1px solid #E4ECE9;
+    box-shadow: 0 3px 12px rgba(22, 58, 74, 0.04);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.accessibility-step:hover {
+    transform: translateX(6px);
+    box-shadow: 0 8px 20px rgba(22, 58, 74, 0.09);
+}
+
+.accessibility-step-number {
+    flex-shrink: 0;
+    width: 48px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #218C68;
+    color: #FFFFFF;
+    border-radius: 10px;
+    font-size: 1rem;
+    font-weight: 700;
+}
+
+.accessibility-step h3 {
+    color: #163A4A;
+    font-size: 1.15rem;
+    margin-bottom: 8px;
+}
+
+.accessibility-step p {
+    color: #64748B;
+    line-height: 1.7;
+    margin: 0;
+}
+
+/* RESPONSIVIDADE */
+
+@media (max-width: 650px) {
+
+    .accessibility-how {
+        padding-block: 60px;
+    }
+
+    .accessibility-step {
+        gap: 16px;
+        padding: 20px 16px;
+    }
+
+    .accessibility-step-number {
+        width: 42px;
+        height: 42px;
+        font-size: 0.9rem;
+    }
+
+    .accessibility-step h3 {
+        font-size: 1.05rem;
+    }
+
+}
+
+/* REDUÇÃO DE MOVIMENTO */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .accessibility-step {
+        transition: none;
+    }
+
+    .accessibility-step:hover {
+        transform: none;
+    }
+
+}
+
+
+/* =========================================
+   5. PERSONALIZE SUA EXPERIÊNCIA
+   ========================================= */
+
+.accessibility-settings {
+    padding-block: 85px;
+    background-color: #F8FAFB;
+}
+
+.accessibility-settings-panel {
+    max-width: 950px;
+    margin: 0 auto;
+    padding: 48px;
+    background-color: #163A4A;
+    border-radius: 16px;
+    box-shadow: 0 12px 30px rgba(22, 58, 74, 0.14);
+}
+
+.accessibility-settings-heading {
+    max-width: 700px;
+    margin-bottom: 35px;
+}
+
+.accessibility-settings-eyebrow {
+    display: inline-block;
+    color: #8CC9B5;
+    font-size: 0.82rem;
+    font-weight: 700;
+    letter-spacing: 1.3px;
+    margin-bottom: 15px;
+}
+
+.accessibility-settings-heading h2 {
+    color: #FFFFFF;
+    margin-bottom: 15px;
+}
+
+.accessibility-settings-heading p {
+    color: #E3ECEF;
+    line-height: 1.8;
+}
+
+.accessibility-settings-controls {
+    display: flex;
+    flex-direction: column;
+}
+
+.accessibility-setting {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+    padding-block: 25px;
+    border-top: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.accessibility-setting-info {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+
+.accessibility-setting-icon {
+    width: 45px;
+    height: 45px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #163A4A;
+    background-color: #8CC9B5;
+    border-radius: 10px;
+    font-size: 1.3rem;
+    font-weight: 700;
+}
+
+.accessibility-setting-info h3 {
+    color: #FFFFFF;
+    font-size: 1.08rem;
+    margin-bottom: 6px;
+}
+
+.accessibility-setting-info p {
+    color: #D5E1E5;
+    font-size: 0.92rem;
+    line-height: 1.5;
+    margin: 0;
+}
+
+.accessibility-font-controls {
+    display: flex;
+    gap: 10px;
+    flex-shrink: 0;
+}
+
+.accessibility-font-controls button,
+.accessibility-contrast-button {
+    min-width: 48px;
+    min-height: 44px;
+    padding: 9px 16px;
+    border: none;
+    border-radius: 8px;
+    background-color: #218C68;
+    color: #FFFFFF;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.accessibility-font-controls button:hover,
+.accessibility-contrast-button:hover {
+    background-color: #2CA77E;
+    transform: translateY(-2px);
+}
+
+.accessibility-contrast-button {
+    min-width: 90px;
+}
+
+.accessibility-reset-button {
+    display: block;
+    width: 100%;
+    margin-top: 12px;
+    padding: 15px 20px;
+    border: none;
+    border-radius: 8px;
+    background-color: #FFFFFF;
+    color: #163A4A;
+    font-size: 0.98rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.accessibility-reset-button:hover {
+    background-color: #E3ECEF;
+}
+
+.accessibility-settings button:focus-visible {
+    outline: 3px solid #8CC9B5;
+    outline-offset: 4px;
+}
+
+/* RESPONSIVIDADE */
+
+@media (max-width: 650px) {
+
+    .accessibility-settings {
+        padding-block: 60px;
+    }
+
+    .accessibility-settings-panel {
+        padding: 28px 22px;
+    }
+
+    .accessibility-setting {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 18px;
+    }
+
+}
+
+/* REDUÇÃO DE MOVIMENTO */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .accessibility-settings button {
+        transition: none;
+    }
+
+    .accessibility-settings button:hover {
+        transform: none;
+    }
+
+}
+
+
+/* =========================================
+   6. CHAMADA FINAL
+   ========================================= */
+
+.accessibility-cta {
+    padding-block: 85px;
+    background-color: #FFFFFF;
+}
+
+.accessibility-cta-content {
+    max-width: 850px;
+    margin: 0 auto;
+    padding: 55px 45px;
+    text-align: center;
+    background-color: #163A4A;
+    border-radius: 16px;
+    box-shadow: 0 10px 28px rgba(22, 58, 74, 0.12);
+}
+
+.accessibility-cta-eyebrow {
+    display: inline-block;
+    color: #8CC9B5;
+    font-size: 0.82rem;
+    font-weight: 700;
+    letter-spacing: 1.3px;
+    margin-bottom: 18px;
+}
+
+.accessibility-cta-content h2 {
+    color: #FFFFFF;
+    font-size: 2rem;
+    margin-bottom: 18px;
+}
+
+.accessibility-cta-content p {
+    max-width: 620px;
+    margin: 0 auto 28px;
+    color: #E3ECEF;
+    line-height: 1.8;
+}
+
+.accessibility-cta-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding: 15px 25px;
+    background-color: #218C68;
+    color: #FFFFFF;
+    border-radius: 8px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: background-color 0.3s ease,
+                transform 0.3s ease;
+}
+
+.accessibility-cta-button:hover {
+    background-color: #2CA77E;
+    transform: translateY(-3px);
+}
+
+/* RESPONSIVIDADE */
+
+@media (max-width: 650px) {
+
+    .accessibility-cta {
+        padding-block: 60px;
+    }
+
+    .accessibility-cta-content {
+        padding: 38px 22px;
+    }
+
+    .accessibility-cta-content h2 {
+        font-size: 1.65rem;
+    }
+
+    .accessibility-cta-button {
+        width: 100%;
+    }
+
+}
+
+/* REDUÇÃO DE MOVIMENTO */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .accessibility-cta-button {
+        transition: none;
+    }
+
+    .accessibility-cta-button:hover {
+        transform: none;
+    }
+
+}

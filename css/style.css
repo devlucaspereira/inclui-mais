@@ -1779,3 +1779,72 @@ p {
 }
 
 
+
+
+/* =========================================
+   INCLUI+ | ALTO CONTRASTE GLOBAL
+   ========================================= */
+
+/* Fundo e cores de todos os elementos */
+html.high-contrast body,
+html.high-contrast body * {
+    background-color: #000000 !important;
+    background-image: none !important;
+    color: #FFFFFF !important;
+    border-color: #FFFFFF !important;
+    box-shadow: none !important;
+}
+
+/* Links */
+html.high-contrast body a {
+    color: #FFFF00 !important;
+    text-decoration: underline !important;
+}
+
+/* Botões */
+html.high-contrast body button {
+    background-color: #FFFF00 !important;
+    color: #000000 !important;
+    border: 2px solid #FFFF00 !important;
+    box-shadow: none !important;
+}
+
+/* Textos e campos dos formulários */
+html.high-contrast body input,
+html.high-contrast body select,
+html.high-contrast body textarea {
+    background-color: #000000 !important;
+    color: #FFFFFF !important;
+    border: 2px solid #FFFFFF !important;
+}
+
+/* Texto digitado e placeholder */
+html.high-contrast body input::placeholder,
+html.high-contrast body textarea::placeholder {
+    color: #FFFFFF !important;
+    opacity: 1;
+}
+
+/* Imagens e logotipos permanecem originais */
+html.high-contrast body img {
+    filter: none !important;
+    background-color: transparent !important;
+}
+
+/* Elementos decorativos dos cartões */
+html.high-contrast body :is(
+    .accessibility-card,
+    .accessibility-step,
+    .accessibility-settings-panel,
+    .about-project
+) {
+    background-color: #000000 !important;
+    border: 2px solid #FFFFFF !important;
+}
+
+/* Foco visível para navegação por teclado */
+html.high-contrast body :focus-visible {
+    outline: 3px solid #FFFF00 !important;
+    outline-offset: 4px;
+}
+
