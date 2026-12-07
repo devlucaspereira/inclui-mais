@@ -1,18 +1,181 @@
-<!doctype html>
+
+<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Cadastro de empresa | Inclui+</title>
-  <link rel="stylesheet" href="css/style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cadastro de empresa | Inclui+</title>
+    <link rel="stylesheet" href="css/style.css">
 </head>
+
 <body data-page="empresa">
-  <!-- Estrutura da página será implementada na etapa correspondente. -->
-  <main>
-    <h1>Cadastro de empresa</h1>
-  </main>
-  <script src="js/main.js"></script>
-  <script src="js/componentes.js"></script>
-  <script src="js/acessibilidade.js"></script>
+
+    <main class="company-page">
+
+        <!-- Apresentação -->
+        <section class="company-hero">
+            <span class="company-eyebrow">PARA EMPRESAS</span>
+
+            <h1>
+                Conecte sua empresa a novos talentos.
+            </h1>
+
+            <p>
+                Faça parte da Inclui+ e descubra profissionais
+                com diferentes habilidades e experiências.
+                Juntos, podemos construir um mercado de trabalho
+                mais acessível e inclusivo.
+            </p>
+        </section>
+
+        <!-- Benefícios -->
+        <section class="company-benefits">
+
+            <div class="company-benefit">
+                <h2>Encontre talentos</h2>
+                <p>
+                    Conheça profissionais qualificados e amplie
+                    as possibilidades da sua equipe.
+                </p>
+            </div>
+
+            <div class="company-benefit">
+                <h2>Promova a inclusão</h2>
+                <p>
+                    Valorize a diversidade e contribua para um
+                    ambiente profissional mais acessível.
+                </p>
+            </div>
+
+            <div class="company-benefit">
+                <h2>Divulgue oportunidades</h2>
+                <p>
+                    Apresente suas vagas e conecte-se com
+                    candidatos em busca de oportunidades.
+                </p>
+            </div>
+
+        </section>
+
+        <!-- Formulário -->
+        <section class="company-form-section" id="cadastro-empresa">
+
+            <div class="company-form-heading">
+                <span class="company-eyebrow">FAÇA PARTE</span>
+                <h2>Cadastre sua empresa</h2>
+                <p>
+                    Preencha as informações abaixo para iniciar
+                    sua participação na Inclui+.
+                </p>
+            </div>
+
+            <form id="form-cadastro-empresa">
+
+                <div class="company-form-grid">
+
+                    <div class="company-field">
+                        <label for="nome-empresa">Nome da empresa</label>
+                        <input
+                            type="text"
+                            id="nome-empresa"
+                            name="nomeEmpresa"
+                            placeholder="Digite o nome da empresa"
+                            required
+                        >
+                    </div>
+
+                    <div class="company-field">
+                        <label for="cnpj-empresa">CNPJ</label>
+                        <input
+                            type="text"
+                            id="cnpj-empresa"
+                            name="cnpj"
+                            placeholder="00.000.000/0000-00"
+                            required
+                        >
+                    </div>
+
+                    <div class="company-field">
+                        <label for="email-empresa">E-mail corporativo</label>
+                        <input
+                            type="email"
+                            id="email-empresa"
+                            name="email"
+                            placeholder="empresa@exemplo.com"
+                            required
+                        >
+                    </div>
+
+                    <div class="company-field">
+                        <label for="telefone-empresa">Telefone</label>
+                        <input
+                            type="tel"
+                            id="telefone-empresa"
+                            name="telefone"
+                            placeholder="(00) 00000-0000"
+                            required
+                        >
+                    </div>
+
+                    <div class="company-field">
+                        <label for="senha-empresa">Senha</label>
+                        <input
+                            type="password"
+                            id="senha-empresa"
+                            name="senha"
+                            placeholder="Crie uma senha"
+                            minlength="6"
+                            required
+                        >
+                    </div>
+
+                    <div class="company-field">
+                        <label for="confirmar-senha">Confirmar senha</label>
+                        <input
+                            type="password"
+                            id="confirmar-senha"
+                            name="confirmarSenha"
+                            placeholder="Digite a senha novamente"
+                            minlength="6"
+                            required
+                        >
+                    </div>
+
+                </div>
+
+                <button type="submit" class="btn btn-primary company-submit">
+                    Cadastrar empresa
+                </button>
+
+                <p class="company-form-note">
+                    Cadastro demonstrativo para apresentação do protótipo.
+                </p>
+
+                <!-- Confirmação do cadastro -->
+                <div
+                    class="company-success"
+                    id="mensagem-cadastro-empresa"
+                    role="status"
+                    aria-live="polite"
+                    hidden
+                >
+                    <h3>Cadastro demonstrativo concluído!</h3>
+                    <p>
+                        Esta é uma simulação. A funcionalidade de
+                        cadastro real estará disponível em breve.
+                    </p>
+                </div>
+
+            </form>
+
+        </section>
+
+    </main>
+
+    <script src="js/componentes.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/acessibilidade.js"></script>
+    <script src="js/empresa.js"></script>
+
 </body>
 </html>
