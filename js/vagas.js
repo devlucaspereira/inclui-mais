@@ -88,17 +88,18 @@ function criarCardVaga(vaga) {
                     </div>
 
                 </div>
-
+a
             </div>
 
             <div class="job-card-footer">
 
-                <a
-                    href="detalhes-vaga.html?id=${vaga.id}"
-                    class="btn btn-secondary"
+                <button
+                    type="button"
+                    class="btn btn-secondary btn-detalhes-vaga"
+                    data-vaga-id="${vaga.id}"
                 >
                     Ver detalhes da vaga
-                </a>
+                </button>
 
             </div>
 
@@ -359,5 +360,238 @@ botaoToggleFiltros.addEventListener("click", function() {
 
     botaoToggleFiltros.querySelector(".toggle-icon").textContent =
         estaAberto ? "−" : "+";
+
+});
+
+
+/* =========================================
+   INCLUI+ | JANELA DE DETALHES DA VAGA
+========================================= */
+
+const janelaDetalhes = document.getElementById("job-details-overlay");
+const conteudoJanela = document.getElementById("modal-detalhes-conteudo");
+const botaoFecharDetalhes = document.getElementById("btn-fechar-detalhes");
+
+let botaoAnterior = null;
+
+
+// Protege os textos inseridos no HTML
+function escaparTextoDetalhes(texto) {
+    return String(texto ?? "").replace(/[&<>"']/g, caractere => {
+        const entidades = {
+            "&": "&amp;",
+            "<": "&lt;",
+            ">": "&gt;",
+            '"': "&quot;",
+            "'": "&#039;"
+        };
+
+        return entidades[caractere];
+    });
+}
+
+
+// Cria listas de informações
+function criarListaDetalhes(itens) {
+    if (!Array.isArray(itens) || itens.length === 0) {
+        return "<p>Informação não disponível.</p>";
+    }
+
+    return `
+        <ul class="details-list">
+            ${itens.map(item => `
+                <li>${escaparTextoDetalhes(item)}</li>
+            `).join("")}
+        </ul>
+    `;
+}
+
+
+// Formata a data
+function formatarDataDetalhes(data) {
+    if (!data) return "Não informada";
+
+    const partes = data.split("-");
+
+    if (partes.length !== 3) return "Não informada";
+
+    return `${partes[2]}/${partes[1]}/${partes[0]}`;
+}
+
+
+// Abre a janela com os dados da vaga
+function abrirDetalhesVaga(id) {
+
+    const vaga = vagas.find(item => item.id === Number(id));
+
+    if (!vaga) return;
+
+    botaoAnterior = document.activeElement;
+
+    const recursos = Array.isArray(vaga.recursosAcessibilidade)
+        ? vaga.recursosAcessibilidade
+        : [];
+
+    conteudoJanela.innerHTML = `
+
+        <span class="job-details-eyebrow">
+            OPORTUNIDADE PROFISSIONAL
+        </span>
+
+        <h2 id="modal-vaga-titulo">
+            ${escaparTextoDetalhes(vaga.cargo)}
+        </h2>
+
+        <p class="job-details-company">
+            ${escaparTextoDetalhes(vaga.empresa)}
+            · ${escaparTextoDetalhes(vaga.area)}
+        </p>
+
+        <div class="job-details-tags">
+            <span>${escaparTextoDetalhes(vaga.modalidade)}</span>
+            <span>${escaparTextoDetalhes(vaga.tipoContrato)}</span>
+        </div>
+
+        <section class="details-card">
+            <h3>Sobre a oportunidade</h3>
+            <p>${escaparTextoDetalhes(vaga.descricao)}</p>
+        </section>
+
+        <section class="details-card">
+            <h3>Responsabilidades</h3>
+            ${criarListaDetalhes(vaga.responsabilidades)}
+        </section>
+
+        <section class="details-card">
+            <h3>Requisitos</h3>
+            ${criarListaDetalhes(vaga.requisitos)}
+        </section>
+
+        <section class="details-card accessibility-details">
+            <h3>Recursos de acessibilidade</h3>
+
+            ${
+                recursos.length > 0
+                ? `
+                    <div class="accessibility-resource-list">
+                        ${recursos.map(recurso => `
+                            <span class="accessibility-resource-item">
+                                <span aria-hidden="true">✓</span>
+                                ${escaparTextoDetalhes(recurso)}
+                            </span>
+                        `).join("")}
+                    </div>
+                `
+                : "<p>Nenhum recurso de acessibilidade informado.</p>"
+            }
+        </section>
+
+        <section class="details-card">
+            <h3>Informações da vaga</h3>
+
+            <div class="job-info-item">
+                <span>Salário</span>
+                <strong>${escaparTextoDetalhes(vaga.salario || "Não informado")}</strong>
+            </div>
+
+            <div class="job-info-item">
+                <span>Localização</span>
+                <strong>${escaparTextoDetalhes(vaga.localizacao)}</strong>
+            </div>
+
+            <div class="job-info-item">
+                <span>Publicada em</span>
+                <strong>${formatarDataDetalhes(vaga.dataPublicacao)}</strong>
+            </div>
+
+            <h3>Benefícios</h3>
+            ${criarListaDetalhes(vaga.beneficios)}
+        </section>
+
+        <div class="details-interest-area">
+
+            <button
+                type="button"
+                class="btn btn-primary interest-button"
+                id="btn-interesse-modal"
+            >
+                Tenho interesse nesta vaga
+            </button>
+
+            <p id="mensagem-interesse" role="status" aria-live="polite"></p>
+
+        </div>
+    `;
+
+    janelaDetalhes.hidden = false;
+    document.body.style.overflow = "hidden";
+
+    botaoFecharDetalhes.focus();
+}
+
+
+// Fecha a janela
+function fecharDetalhesVaga() {
+
+    if (janelaDetalhes.hidden) return;
+
+    janelaDetalhes.hidden = true;
+    document.body.style.overflow = "";
+
+    conteudoJanela.innerHTML = "";
+
+    if (botaoAnterior) {
+        botaoAnterior.focus();
+    }
+}
+
+
+// Abre os detalhes ao clicar em um card
+listaVagas.addEventListener("click", function(evento) {
+
+    const botao = evento.target.closest(".btn-detalhes-vaga");
+
+    if (!botao) return;
+
+    abrirDetalhesVaga(botao.dataset.vagaId);
+});
+
+
+// Fecha pelo botão X
+botaoFecharDetalhes.addEventListener("click", fecharDetalhesVaga);
+
+
+// Fecha ao clicar no fundo escuro
+janelaDetalhes.addEventListener("click", function(evento) {
+
+    if (evento.target === janelaDetalhes) {
+        fecharDetalhesVaga();
+    }
+
+});
+
+
+// Fecha com a tecla Esc
+document.addEventListener("keydown", function(evento) {
+
+    if (evento.key === "Escape" && !janelaDetalhes.hidden) {
+        fecharDetalhesVaga();
+    }
+
+});
+
+
+// Confirmação demonstrativa de interesse
+conteudoJanela.addEventListener("click", function(evento) {
+
+    if (evento.target.id !== "btn-interesse-modal") return;
+
+    const mensagem = document.getElementById("mensagem-interesse");
+
+    mensagem.textContent =
+        "Seu interesse foi registrado nesta demonstração. Nenhuma candidatura real foi enviada.";
+
+    evento.target.textContent = "Interesse registrado!";
+    evento.target.disabled = true;
 
 });

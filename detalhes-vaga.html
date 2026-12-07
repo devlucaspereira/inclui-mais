@@ -1,18 +1,132 @@
-<!doctype html>
+
+<!DOCTYPE html>
 <html lang="pt-BR">
+
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Detalhes da vaga | Inclui+</title>
-  <link rel="stylesheet" href="css/style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Detalhes da vaga | Inclui+</title>
+
+    <link rel="stylesheet" href="css/style.css">
 </head>
-<body data-page="detalhes-vagas">
-  <!-- Estrutura da página será implementada na etapa correspondente. -->
-  <main>
-    <h1>Detalhes da vaga</h1>
-  </main>
-  <script src="js/main.js"></script>
-  <script src="js/componentes.js"></script>
-  <script src="js/acessibilidade.js"></script>
+
+<body data-page="detalhes-vaga">
+
+    <main id="conteudo-principal" class="job-details-page">
+
+        <!-- CABEÇALHO DA OPORTUNIDADE -->
+        <section class="job-details-hero">
+            <div class="container">
+
+                <a href="vagas.html" class="back-to-jobs">
+                    ← Voltar para as vagas
+                </a>
+
+                <div id="detalhes-cabecalho">
+                    <!-- Dados principais da vaga serão inseridos pelo JavaScript -->
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- CONTEÚDO PRINCIPAL -->
+        <section class="job-details-section">
+            <div class="container">
+
+                <div class="job-details-layout">
+
+                    <!-- INFORMAÇÕES DA VAGA -->
+                    <div class="job-details-content">
+
+                        <section class="details-card">
+                            <h2>Sobre a oportunidade</h2>
+
+                            <div id="detalhes-descricao"></div>
+                        </section>
+
+
+                        <section class="details-card">
+                            <h2>Responsabilidades</h2>
+
+                            <div id="detalhes-responsabilidades"></div>
+                        </section>
+
+
+                        <section class="details-card">
+                            <h2>Requisitos</h2>
+
+                            <div id="detalhes-requisitos"></div>
+                        </section>
+
+
+                        <section class="details-card accessibility-details">
+                            <h2>Recursos de acessibilidade</h2>
+
+                            <p>
+                                Confira os recursos disponibilizados pela empresa
+                                para tornar o ambiente de trabalho mais acessível.
+                            </p>
+
+                            <div id="detalhes-acessibilidade"></div>
+                        </section>
+
+                    </div>
+
+
+                    <!-- RESUMO DA VAGA -->
+                    <aside class="job-details-sidebar">
+
+                        <div class="details-card">
+
+                            <h2>Informações da vaga</h2>
+
+                            <div id="detalhes-informacoes"></div>
+
+                            <button
+                                type="button"
+                                id="btn-interesse-vaga"
+                                class="btn btn-primary interest-button"
+                            >
+                                Tenho interesse nesta vaga
+                            </button>
+
+                        </div>
+
+                    </aside>
+
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- MENSAGEM DE VAGA NÃO ENCONTRADA -->
+        <section id="vaga-nao-encontrada" class="job-not-found" hidden>
+            <div class="container">
+                <h1>Vaga não encontrada</h1>
+
+                <p>
+                    Não conseguimos localizar esta oportunidade.
+                    Verifique o endereço ou volte para consultar as vagas disponíveis.
+                </p>
+
+                <a href="vagas.html" class="btn btn-primary">
+                    Ver oportunidades
+                </a>
+            </div>
+        </section>
+
+    </main>
+
+
+    <!-- SCRIPTS -->
+    <script src="js/componentes.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/acessibilidade.js"></script>
+    <script src="js/dados-vagas.js"></script>
+    <script src="js/detalhes-vaga.js"></script>
+
 </body>
 </html>

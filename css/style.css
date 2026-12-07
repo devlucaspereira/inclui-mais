@@ -2385,3 +2385,268 @@ html.high-contrast body :focus-visible {
 
 }
 
+
+/* =========================================
+   INCLUI+ | JANELA DE DETALHES DA VAGA
+========================================= */
+
+/* Fundo escuro sobre a página */
+.job-details-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+
+    display: flex;
+    justify-content: flex-end;
+    align-items: stretch;
+
+    background-color: rgba(15, 35, 42, 0.48);
+    backdrop-filter: none;
+}
+
+/* Garante que a janela fechada não apareça */
+.job-details-overlay[hidden] {
+    display: none !important;
+}
+
+/* Painel lateral */
+.job-details-panel {
+    position: relative;
+
+    width: min(620px, 90%);
+    height: 100%;
+    padding: 40px;
+
+    background-color: #F8FAFB;
+    overflow-y: auto;
+
+   box-shadow: -5px 0 20px rgba(0, 0, 0, 0.10);
+
+    animation: abrirPainelDetalhes 0.22s ease-out;
+}
+
+/* Animação de entrada */
+@keyframes abrirPainelDetalhes {
+    from {
+        transform: translateX(35px);
+    }
+
+    to {
+        transform: translateX(0);
+    }
+}
+
+/* Botão fechar */
+.job-details-close {
+    position: sticky;
+    top: 0;
+    margin-left: auto;
+    margin-bottom: 20px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 40px;
+    height: 40px;
+
+    border: none;
+    border-radius: 50%;
+
+    background-color: #E8F0F1;
+    color: #163A4A;
+
+    font-size: 26px;
+    cursor: pointer;
+
+    z-index: 2;
+}
+
+.job-details-close:hover {
+    background-color: #D8E7E8;
+}
+
+.job-details-close:focus-visible {
+    outline: 3px solid #218C68;
+    outline-offset: 3px;
+}
+
+/* Conteúdo da janela */
+#modal-detalhes-conteudo {
+    max-width: 100%;
+}
+
+#modal-detalhes-conteudo > h2 {
+    color: #163A4A;
+    font-size: 30px;
+    line-height: 1.25;
+    margin: 12px 0;
+}
+
+.job-details-eyebrow {
+    color: #218C68;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.job-details-company {
+    color: #64747B;
+    margin-bottom: 16px;
+}
+
+.job-details-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 28px;
+}
+
+.job-details-tags span {
+    background-color: #E8F2EF;
+    color: #218C68;
+    padding: 7px 12px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+/* Cartões internos */
+.details-card {
+    background-color: #FFFFFF;
+    border: 1px solid #E3EAE8;
+    border-radius: 12px;
+    padding: 22px;
+    margin-bottom: 18px;
+}
+
+.details-card h3 {
+    color: #163A4A;
+    font-size: 18px;
+    margin-bottom: 14px;
+}
+
+.details-card p {
+    color: #52636B;
+    line-height: 1.7;
+}
+
+.details-list {
+    padding-left: 22px;
+    color: #52636B;
+    line-height: 1.9;
+}
+
+/* Recursos de acessibilidade */
+.accessibility-resource-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.accessibility-resource-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+
+    padding: 9px 12px;
+    border-radius: 8px;
+
+    background-color: #E8F3EE;
+    color: #176B50;
+    font-size: 13px;
+    font-weight: 500;
+}
+
+/* Informações da vaga */
+.job-info-item {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+
+    padding: 12px 0;
+    border-bottom: 1px solid #E8EEEC;
+}
+
+.job-info-item span {
+    color: #74838A;
+    font-size: 13px;
+}
+
+.job-info-item strong {
+    color: #163A4A;
+}
+
+/* Botão de interesse */
+.details-interest-area {
+    position: sticky;
+    bottom: -40px;
+
+    padding: 18px 0;
+    margin-top: 20px;
+
+    background-color: #F8FAFB;
+}
+
+.interest-button {
+    width: 100%;
+    min-height: 48px;
+}
+
+#mensagem-interesse {
+    color: #176B50;
+    font-size: 13px;
+    line-height: 1.5;
+    margin-top: 10px;
+}
+
+/* =========================================
+   RESPONSIVIDADE | CELULAR
+========================================= */
+
+@media (max-width: 700px) {
+
+    .job-details-overlay {
+        justify-content: center;
+        align-items: center;
+        padding: 12px;
+    }
+
+    .job-details-panel {
+        width: 100%;
+        max-width: 560px;
+        height: 100%;
+        max-height: 100%;
+
+        padding: 24px 20px;
+
+        border-radius: 16px;
+        box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+
+        animation: abrirJanelaMobile 0.25s ease;
+    }
+
+    @keyframes abrirJanelaMobile {
+        from {
+            opacity: 0;
+            transform: scale(0.97);
+        }
+
+        to {
+            opacity: 1;
+            transform: scale(1);
+        }
+    }
+
+    #modal-detalhes-conteudo > h2 {
+        font-size: 25px;
+    }
+
+    .details-card {
+        padding: 18px;
+    }
+
+    .details-interest-area {
+        bottom: -24px;
+    }
+}

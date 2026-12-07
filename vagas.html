@@ -337,6 +337,38 @@
 
                         </div>
 
+                        <!-- JANELA DE DETALHES DA VAGA -->
+                        <div
+                            class="job-details-overlay"
+                            id="job-details-overlay"
+                            hidden
+                        >
+
+                            <section
+                                class="job-details-panel"
+                                role="dialog"
+                                aria-modal="true"
+                                aria-labelledby="modal-vaga-titulo"
+                                tabindex="-1"
+                            >
+
+                                <button
+                                    type="button"
+                                    class="job-details-close"
+                                    id="btn-fechar-detalhes"
+                                    aria-label="Fechar detalhes da vaga"
+                                >
+                                    &times;
+                                </button>
+
+                                <div id="modal-detalhes-conteudo">
+                                    <!-- Informações da vaga serão inseridas aqui -->
+                                </div>
+
+                            </section>
+
+                        </div>
+
                         <!-- MENSAGEM PARA RESULTADOS VAZIOS -->
                         <div
                             id="sem-vagas"
