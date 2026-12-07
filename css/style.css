@@ -2650,3 +2650,232 @@ html.high-contrast body :focus-visible {
         bottom: -24px;
     }
 }
+
+
+/* ========================================
+   PÁGINA DE PERFIL PROFISSIONAL
+======================================== */
+
+.profile-page {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 50px 24px 80px;
+}
+
+/* Cabeçalho do perfil */
+
+.profile-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 30px;
+    padding: 32px;
+    margin-bottom: 28px;
+    background-color: #FFFFFF;
+    border: 1px solid #E4ECEA;
+    border-radius: 16px;
+    box-shadow: 0 4px 16px rgba(22, 58, 74, 0.05);
+}
+
+.profile-identification {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+}
+
+.profile-photo {
+    width: 120px;
+    height: 120px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 4px solid #F2F6F5;
+}
+
+.profile-label {
+    display: inline-block;
+    margin-bottom: 8px;
+    color: #218C68;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.profile-main-info h1 {
+    margin: 0 0 8px;
+    color: #163A4A;
+    font-size: 30px;
+}
+
+.profile-main-info p {
+    margin: 5px 0;
+    color: #64747A;
+}
+
+.profile-main-info .profile-profession {
+    color: #1F6F8B;
+    font-weight: 600;
+}
+
+/* Botão editar */
+
+#btn-editar-perfil {
+    flex-shrink: 0;
+}
+
+/* Seções */
+
+.profile-section {
+    padding: 30px 32px;
+    margin-bottom: 22px;
+    background-color: #FFFFFF;
+    border: 1px solid #E4ECEA;
+    border-radius: 16px;
+    box-shadow: 0 4px 16px rgba(22, 58, 74, 0.04);
+}
+
+.profile-section h2 {
+    margin: 0 0 22px;
+    color: #163A4A;
+    font-size: 21px;
+}
+
+.profile-section > p {
+    margin: 0;
+    color: #52646B;
+    line-height: 1.8;
+}
+
+/* Experiência e formação */
+
+.profile-item {
+    padding: 18px 0;
+    border-bottom: 1px solid #E8EFED;
+}
+
+.profile-item:last-child {
+    padding-bottom: 0;
+    border-bottom: none;
+}
+
+.profile-item h3,
+.profile-preferences h3 {
+    margin: 0 0 7px;
+    color: #263A42;
+    font-size: 16px;
+}
+
+.profile-item p {
+    margin: 6px 0 0;
+    color: #64747A;
+    line-height: 1.7;
+}
+
+.profile-item .profile-item-subtitle {
+    color: #1F6F8B;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+/* Habilidades e acessibilidade */
+
+.profile-skills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.profile-skills span {
+    display: inline-block;
+    padding: 9px 15px;
+    color: #1F6F8B;
+    background-color: #EEF5F6;
+    border: 1px solid #DCEAEC;
+    border-radius: 30px;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+/* Preferências profissionais */
+
+.profile-preferences {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+}
+
+.profile-preferences > div {
+    padding: 18px;
+    background-color: #F8FAFB;
+    border-radius: 10px;
+}
+
+.profile-preferences h3 {
+    font-size: 14px;
+}
+
+.profile-preferences p {
+    margin: 0;
+    color: #64747A;
+    font-size: 14px;
+}
+
+/* Seção de acessibilidade */
+
+.profile-accessibility {
+    border-left: 4px solid #218C68;
+}
+
+.profile-accessibility > p {
+    margin-bottom: 20px;
+}
+
+/* Responsividade */
+
+@media (max-width: 700px) {
+    .profile-page {
+        padding: 30px 16px 55px;
+    }
+
+    .profile-header {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 24px 20px;
+    }
+
+    .profile-identification {
+        align-items: flex-start;
+        gap: 16px;
+    }
+
+    .profile-photo {
+        width: 85px;
+        height: 85px;
+    }
+
+    .profile-main-info h1 {
+        font-size: 23px;
+    }
+
+    .profile-header button {
+        width: 100%;
+    }
+
+    .profile-section {
+        padding: 24px 20px;
+    }
+
+    .profile-preferences {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 420px) {
+    .profile-identification {
+        flex-direction: column;
+    }
+
+    .profile-photo {
+        width: 100px;
+        height: 100px;
+    }
+}

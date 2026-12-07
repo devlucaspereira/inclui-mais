@@ -1,18 +1,151 @@
-<!doctype html>
+
+<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Meu perfil | Inclui+</title>
-  <link rel="stylesheet" href="css/style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meu perfil | Inclui+</title>
+    <link rel="stylesheet" href="css/style.css">
 </head>
+
 <body data-page="perfil">
-  <!-- Estrutura da página será implementada na etapa correspondente. -->
-  <main>
-    <h1>Meu perfil</h1>
-  </main>
-  <script src="js/main.js"></script>
-  <script src="js/componentes.js"></script>
-  <script src="js/acessibilidade.js"></script>
+
+    <main class="profile-page">
+
+        <!-- Cabeçalho do perfil -->
+        <section class="profile-header">
+            <div class="profile-identification">
+
+                <img
+                    src="assets/images/perfil-gabriel.png"
+                    alt="Foto de perfil de Gabriel Martins"
+                    class="profile-photo"
+                >
+
+                <div class="profile-main-info">
+                    <span class="profile-label">PERFIL PROFISSIONAL</span>
+                    <h1>Gabriel Martins</h1>
+                    <p>28 anos · Barra Mansa, RJ</p>
+                    <p class="profile-profession">Assistente Administrativo</p>
+                </div>
+
+            </div>
+
+            <button type="button" class="btn btn-primary" id="btn-editar-perfil">
+                Editar perfil
+            </button>
+        </section>
+
+        <!-- Sobre mim -->
+        <section class="profile-section">
+            <h2>Sobre mim</h2>
+
+            <p>
+                Sou um profissional organizado e comprometido, com experiência
+                na área administrativa. Tenho facilidade com organização de
+                documentos, atendimento e trabalho em equipe. Busco uma
+                oportunidade para desenvolver minhas habilidades e contribuir
+                com o crescimento da empresa.
+            </p>
+        </section>
+
+        <!-- Experiência profissional -->
+        <section class="profile-section">
+            <h2>Experiência profissional</h2>
+
+            <div class="profile-item">
+                <h3>Assistente Administrativo</h3>
+                <p class="profile-item-subtitle">Empresa Horizonte · 2022 – 2024</p>
+                <p>
+                    Organização de documentos, elaboração de planilhas,
+                    atualização de registros e apoio às rotinas administrativas.
+                </p>
+            </div>
+
+            <div class="profile-item">
+                <h3>Auxiliar de Escritório</h3>
+                <p class="profile-item-subtitle">Grupo Nova Gestão · 2021 – 2022</p>
+                <p>
+                    Atendimento ao público, arquivamento de documentos e
+                    suporte às atividades do escritório.
+                </p>
+            </div>
+        </section>
+
+        <!-- Formação acadêmica -->
+        <section class="profile-section">
+            <h2>Formação acadêmica</h2>
+
+            <div class="profile-item">
+                <h3>Técnico em Administração</h3>
+                <p class="profile-item-subtitle">Instituição Técnica Regional · 2019</p>
+                <p>Curso técnico concluído.</p>
+            </div>
+
+            <div class="profile-item">
+                <h3>Ensino Médio</h3>
+                <p class="profile-item-subtitle">Conclusão em 2018</p>
+            </div>
+        </section>
+
+        <!-- Habilidades -->
+        <section class="profile-section">
+            <h2>Habilidades</h2>
+
+            <div class="profile-skills">
+                <span>Pacote Office</span>
+                <span>Organização de documentos</span>
+                <span>Atendimento ao público</span>
+                <span>Comunicação escrita</span>
+                <span>Trabalho em equipe</span>
+                <span>Organização</span>
+            </div>
+        </section>
+
+        <!-- Preferências profissionais -->
+        <section class="profile-section">
+            <h2>Preferências profissionais</h2>
+
+            <div class="profile-preferences">
+                <div>
+                    <h3>Área de interesse</h3>
+                    <p>Administrativa</p>
+                </div>
+
+                <div>
+                    <h3>Modalidade</h3>
+                    <p>Presencial ou híbrida</p>
+                </div>
+
+                <div>
+                    <h3>Tipo de contrato</h3>
+                    <p>CLT</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Acessibilidade -->
+        <section class="profile-section profile-accessibility">
+            <h2>Acessibilidade</h2>
+
+            <p>
+                Gabriel possui deficiência auditiva e valoriza ambientes
+                profissionais com comunicação acessível.
+            </p>
+
+            <div class="profile-skills">
+                <span>Comunicação por texto</span>
+                <span>Legendas em conteúdos audiovisuais</span>
+                <span>Comunicação por mensagens e e-mail</span>
+            </div>
+        </section>
+
+    </main>
+
+    <script src="js/componentes.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/acessibilidade.js"></script>
+    <script src="js/perfil.js"></script>
+
 </body>
 </html>
