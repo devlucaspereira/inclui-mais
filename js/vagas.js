@@ -87,10 +87,6 @@ function criarCardVaga(vaga) {
                         ${indicadorRecursos}
                     </div>
 
-                </div>
-a
-            </div>
-
             <div class="job-card-footer">
 
                 <button
